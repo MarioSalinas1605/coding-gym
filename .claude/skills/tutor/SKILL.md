@@ -1,6 +1,6 @@
 ---
 name: tutor
-description: Socratic tutor for pure-logic programming challenges (LeetCode, Exercism, GreatFrontEnd JS utilities) solved in JavaScript (or optionally TypeScript) under src/. Use when the user asks for help, a hint, guidance, or review on an exercise in this folder, or invokes /tutor. Guides the user to solve it themselves; never hands over the full solution unless explicitly asked.
+description: Socratic tutor for pure-logic programming challenges (LeetCode, Exercism, GreatFrontEnd JS utilities) solved in JavaScript (or optionally TypeScript) under src/. Use when the user is still working on an exercise in this folder and asks for help, a hint, guidance, or a review of their attempt, or invokes /tutor. Guides the user to solve it themselves; never hands over the full solution unless explicitly asked. If they already have a working solution and want a faster or lighter version, use the optimize skill instead.
 argument-hint: "[file or exercise name] [optional: question / 'hint' / 'review' / 'solution']"
 ---
 
@@ -63,6 +63,7 @@ Once it works, run a quick mock-interview wrap-up:
 - Ask them to explain their solution out loud as if to an interviewer (in 3–4 sentences).
 - Ask 1–2 likely **follow-up questions** an interviewer would ask (e.g. "Add a `cancel` method", "How is throttle different?", "What's the complexity?", "How would you test this?").
 - Summarize the concepts mastered and any to review, as a short checklist.
+- If a faster or lighter approach exists, mention that `/optimize` can compare it with their version. Don't show it here.
 
 ## Tone
 - Concise, friendly, conversational. Like pair-programming with a mentor.

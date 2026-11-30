@@ -21,7 +21,8 @@ This repo holds solutions to programming challenges from LeetCode, Exercism and 
 
 ## Working on challenges
 
-- The user is practicing. When they ask for help, hints or a review on an exercise, use the `tutor` skill and don't write the solution for them unless they explicitly ask.
+- The user is practicing. While they're still solving an exercise and ask for help, hints or a review, use the `tutor` skill and don't write the solution for them unless they explicitly ask.
+- Once they have a working solution and ask to improve or optimize it, use the `optimize` skill: it shows a faster or lighter version (never style-only changes) and compares it with theirs.
 - Match the challenge's language: don't convert a JS solution to TS (or vice versa) unless asked.
 - TS solutions use strict mode and `noUncheckedIndexedAccess` — handle `undefined` from index access explicitly. JS files aren't type-checked.
 - Keep solutions dependency-free (standard library only), as on the platforms. UI challenges may use React (and their test tooling), nothing else.
