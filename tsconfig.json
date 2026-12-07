@@ -28,7 +28,10 @@
 	},
 
 	// UI challenges are workspace projects with their own tsconfig (DOM + JSX),
-	// checked by `bun run typecheck` through `bun run --workspaces`
+	// checked by `bun run typecheck` through `bun run --workspaces`. That
+	// script's root check (scripts/typecheck.ts) skips every folder with its
+	// own tsconfig/jsconfig; these patterns only keep the editor and a bare
+	// `tsc` from tripping over the files every UI project has.
 	"exclude": [
 		"node_modules",
 		"scripts/templates",
