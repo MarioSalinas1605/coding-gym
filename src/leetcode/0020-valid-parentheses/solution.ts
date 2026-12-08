@@ -1,39 +1,30 @@
-const PAIR_CHARACTERS = [
-	{
-		openCharacter: "(",
-		closeCharacter: ")",
-	},
-	{
-		openCharacter: "{",
-		closeCharacter: "}",
-	},
-	{
-		openCharacter: "[",
-		closeCharacter: "]",
-	},
-];
+const PAIR_CHARACTERS: Record<string, string> = {
+	"(": ")",
+	"[": "]",
+	"{": "}",
+};
 
 export function isValid(s: string): boolean {
-	const stackElements: Array<string> = [];
-	let isValid = true;
+	if (s.length % 2 !== 0) return false;
+
+	const expectedElements: Array<string> = [];
 	for (let index = 0; index < s.length; index++) {
 		const element = s.charAt(index);
-		const currentPair = PAIR_CHARACTERS.find(
-			(pair) =>
-				pair.openCharacter === element || pair.closeCharacter === element,
-		);
-		const isCloseCharacter = Boolean(currentPair?.closeCharacter === element);
+		const closingCharacter = PAIR_CHARACTERS[element];
+		const isElementOpenCharacter = closingCharacter !== undefined;
 
-		if (isCloseCharacter) {
-			const lastStackElement = stackElements.pop();
-			if (currentPair?.openCharacter !== lastStackElement) {
-				isValid = false;
-				break;
+		if (isElementOpenCharacter) {
+			expectedElements.push(closingCharacter);
+			if (expectedElements.length > s.length - index - 1) {
+				return false;
 			}
 		} else {
-			stackElements.push(element);
+			const expectedCharacter = expectedElements.pop();
+			if (expectedCharacter !== element) {
+				return false;
+			}
 		}
 	}
 
-	return isValid && stackElements.length === 0;
+	return expectedElements.length === 0;
 }
