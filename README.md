@@ -4,7 +4,7 @@ Solutions to programming challenges from LeetCode, Exercism and GreatFrontEnd, w
 
 ## Requirements
 
-- [Bun](https://bun.sh) 1.3+ — or [Devbox](https://www.jetify.com/devbox), which provides it via `devbox shell`
+- [Bun](https://bun.sh) 1.4+ — or [Devbox](https://www.jetify.com/devbox), which provides it via `devbox shell`
 
 ## Setup
 
