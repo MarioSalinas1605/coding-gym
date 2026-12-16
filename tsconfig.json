@@ -37,6 +37,7 @@
 		"scripts/templates",
 		"src/**/*.tsx",
 		"src/**/*.jsx",
+		"src/**/*.e2e.*",
 		"src/**/happydom.*"
 	]
 }

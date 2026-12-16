@@ -10,6 +10,7 @@ Solutions to programming challenges from LeetCode, Exercism and GreatFrontEnd, w
 
 ```bash
 bun install
+bunx --bun playwright install chromium   # browser for the e2e tests, once per machine
 ```
 
 ## Workflow
@@ -28,6 +29,10 @@ bun test
 
 # UI questions: open the app in the browser (hot reload)
 cd src/greatfrontend/todo-list && bun dev
+
+# UI questions with browser tests (App.e2e.ts): all of them, or one challenge
+bun run e2e
+bun run e2e --project=contact-form
 
 # Type-check (TS solutions) and lint/format
 bun run typecheck
@@ -57,6 +62,8 @@ src/
       main.tsx
       App.tsx            # the solution component
       App.test.tsx       # React Testing Library + user-event tests
+      App.e2e.ts         # optional Playwright tests, for what needs a real browser
+playwright.config.ts     # one Playwright project per challenge with an e2e file
 scripts/
   new.ts                 # challenge scaffolder
   description.ts         # problem description (fetched from the URL or copied) -> Markdown

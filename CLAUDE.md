@@ -14,6 +14,7 @@ This repo holds solutions to programming challenges from LeetCode, Exercism and 
   - `index.html` + `main.tsx` — entry point; `bun dev` in the folder serves it with hot reload
   - `App.tsx` — the solution component; `App.test.tsx` — React Testing Library + `user-event` tests
   - `happydom.ts` — DOM for tests, preloaded by the project's `bunfig.toml`; root `bun test` preloads `scripts/happydom.ts` instead, so UI tests also run from the root
+  - `App.e2e.ts` (or `.js`) — optional Playwright tests, added by hand and only for what happy-dom can't check: layout, native dialogs, real requests (stubbed with `page.route`), focus. Don't repeat what `App.test.*` covers. The root `playwright.config.ts` picks the file up and gives the challenge its own dev server
   - Created from `scripts/templates/react-{ts,js}`.
 - Solutions are **JavaScript by default**; TypeScript is opt-in per challenge (`solution.ts` / `solution.test.ts`, or `App.tsx` for UI).
 - LeetCode slugs are zero-padded with the problem number: `0001-two-sum`. Others are kebab-case: `hamming`, `debounce`.
@@ -25,10 +26,11 @@ This repo holds solutions to programming challenges from LeetCode, Exercism and 
 - Once they have a working solution and ask to improve or optimize it, use the `optimize` skill: it shows a faster or lighter version (never style-only changes) and compares it with theirs.
 - Match the challenge's language: don't convert a JS solution to TS (or vice versa) unless asked.
 - TS solutions use strict mode and `noUncheckedIndexedAccess` — handle `undefined` from index access explicitly. JS files aren't type-checked.
-- Keep solutions dependency-free (standard library only), as on the platforms. UI challenges may use React (and their test tooling), nothing else.
+- Keep solutions dependency-free (standard library only), as on the platforms. UI challenges may use React (and their test tooling, Playwright included), nothing else.
 - Run a single challenge's tests with `bun test src/<platform>/<slug>` (works for UI challenges too).
+- Run browser tests with `bun run e2e`, or one challenge's with `bun run e2e --project=<slug>`. `bun test` ignores `*.e2e.*` files. Needs `bunx --bun playwright install chromium` once per machine.
 - Lint/format with Biome: `bun run format:fix`. Type-check TS solutions with `bun run typecheck` (the root, then each UI project's own tsconfig via `bun run --workspaces`).
-- Run every CI check at once with `bun verify`: format check, typecheck and all tests in parallel, printing only failures and a summary (the same checks CI runs as separate steps).
+- Run every CI check at once with `bun verify`: format check, typecheck, all tests and the browser tests in parallel, printing only failures and a summary (the same checks CI runs as separate steps).
 
 ## Commits
 

@@ -1,5 +1,5 @@
 /**
- * Run every CI check (format, typecheck, test) in parallel.
+ * Run every CI check (format, typecheck, test, e2e) in parallel.
  *
  * Usage:
  *   bun verify
@@ -23,6 +23,7 @@ const CHECKS: Check[] = [
 	{ name: "format", cmd: ["bun", "run", "--silent", "format"] },
 	{ name: "typecheck", cmd: ["bun", "run", "--silent", "typecheck"] },
 	{ name: "test", cmd: ["bun", "test", "--only-failures"] },
+	{ name: "e2e", cmd: ["bun", "run", "--silent", "e2e"] },
 ];
 
 /** Runs one check to completion, capturing its output instead of streaming it. */
