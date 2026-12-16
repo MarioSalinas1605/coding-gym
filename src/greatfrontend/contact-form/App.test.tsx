@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
 
@@ -113,6 +113,27 @@ describe("Contact Form", () => {
 			await user.type(screen.getByLabelText("Name"), "Jane{Enter}");
 
 			expect(fetchSpy).toHaveBeenCalledTimes(1);
+		});
+
+		test("alerts the response text", async () => {
+			const user = userEvent.setup();
+			render(<App />);
+
+			await user.click(screen.getByRole("button", { name: "Send" }));
+
+			await waitFor(() => expect(alertSpy).toHaveBeenCalledTimes(1));
+			expect(alertSpy).toHaveBeenCalledWith("OK");
+		});
+
+		test("alerts an error when the request fails", async () => {
+			fetchSpy.mockRejectedValue(new Error("Network error"));
+			const user = userEvent.setup();
+			render(<App />);
+
+			await user.click(screen.getByRole("button", { name: "Send" }));
+
+			await waitFor(() => expect(alertSpy).toHaveBeenCalledTimes(1));
+			expect(alertSpy).toHaveBeenCalledWith("Error submitting form!");
 		});
 	});
 });
