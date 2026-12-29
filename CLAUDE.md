@@ -14,6 +14,7 @@ This repo holds solutions to programming challenges from LeetCode, Exercism and 
   - `index.html` + `main.tsx` — entry point; `bun dev` in the folder serves it with hot reload
   - `App.tsx` — the solution component; `App.test.tsx` — React Testing Library + `user-event` tests
   - `happydom.ts` — DOM for tests, preloaded by the project's `bunfig.toml`; root `bun test` preloads `scripts/happydom.ts` instead, so UI tests also run from the root
+  - `css.d.ts` — TS only; lets TypeScript accept CSS imports (`import "./styles.css"`)
   - `App.e2e.ts` (or `.js`) — optional Playwright tests, added by hand and only for what happy-dom can't check: layout, native dialogs, real requests (stubbed with `page.route`), focus. Don't repeat what `App.test.*` covers. The root `playwright.config.ts` picks the file up and gives the challenge its own dev server
   - Created from `scripts/templates/react-{ts,js}`.
 - Solutions are **JavaScript by default**; TypeScript is opt-in per challenge (`solution.ts` / `solution.test.ts`, or `App.tsx` for UI).
